@@ -156,7 +156,12 @@ These tests were used to verify the network interface, routing, gateway connecti
 
 After completing the initial configuration, a clean VirtualBox snapshot was created.
 
-<img width="1366" height="691" alt="image" src="https://github.com/user-attachments/assets/96fe4259-b0f0-4cd8-85b1-0571a77705b2" />
+<img width="1366" height="768" alt="Screenshot (424)" src="https://github.com/user-attachments/assets/7eb6ac1a-635c-4572-bd4b-425f092a0997" />
+
+
+
+
+
 
 
 The snapshot provides a known-good restore point before beginning future cybersecurity exercises.
