@@ -111,7 +111,6 @@ Internet connectivity was also tested where required.
 ### 4. Static IP Configuration
 
 Kali Linux was configured with a static IP address:
-
 ```text
 IP Address: 10.0.0.2
 Subnet:     255.255.255.0
@@ -120,6 +119,8 @@ DNS:        10.0.0.1
 ```
 
 This provides a predictable address for the Kali machine when additional lab machines are introduced.
+
+<img width="1366" height="691" alt="image" src="https://github.com/user-attachments/assets/ba84ff33-ab5d-4af4-a2d1-719ea2627835" />
 
 ---
 
@@ -147,17 +148,16 @@ ping google.com
 
 These tests were used to verify the network interface, routing, gateway connectivity, and DNS resolution.
 
+<img width="1366" height="691" alt="image" src="https://github.com/user-attachments/assets/2c9c91ab-d5d1-44ed-93a3-bc91d9eae220" />
+
 ---
 
 ### 6. Baseline Snapshot
 
 After completing the initial configuration, a clean VirtualBox snapshot was created.
 
-**Snapshot:**
+<img width="1366" height="691" alt="image" src="https://github.com/user-attachments/assets/96fe4259-b0f0-4cd8-85b1-0571a77705b2" />
 
-```text
-Kali Linux — Clean Lab Baseline
-```
 
 The snapshot provides a known-good restore point before beginning future cybersecurity exercises.
 
@@ -278,40 +278,14 @@ Review the interface configuration and confirm that the IP address, subnet mask,
 
 ## 🚀 Next Phase
 
-### Phase 2 — Additional Lab Machines
-
-The next phase will expand the environment by introducing additional intentionally vulnerable or test systems.
-
-Planned activities include:
-
-* Adding additional virtual machines
-* Configuring them on the isolated lab network
-* Testing communication between lab hosts
-* Performing network discovery
-* Learning basic reconnaissance techniques
-* Identifying services running on authorized lab machines
-* Documenting findings
-
+### Phase 2 — 
 > ⚠️ All testing will remain inside the isolated cybersecurity lab and will only target systems that are intentionally included for training purposes.
 
 ---
 
 ## 📂 Repository Structure
 
-```text
-cybersecurity-lab/
-│
-├── docs/
-│   ├── phase1-kali-setup.pdf
-│   └── screenshots/
-│
-├── notes/
-│   └── phase1-notes.md
-│
-└── README.md
-```
 
----
 
 ## ⚖️ Disclaimer
 
