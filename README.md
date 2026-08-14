@@ -244,35 +244,63 @@ Another important lesson was the value of creating clean VM snapshots before beg
 
 ## ⚠️ Problems & Troubleshooting
 
-During the setup, issues were documented and resolved as they occurred.
+Incorrect NAT Network IP Configuration
 
-### Common Issues
+During the initial setup of the virtual lab, the NAT Network was configured with an incorrect IPv4 prefix.
 
-**No network connectivity**
+Incorrect configuration: 10.0.0.2/24
 
-Check the VM's network adapter and confirm that it is connected to the correct virtual network.
+This caused the Kali Linux VM, which was also configured with 10.0.0.2/24, to be unable to communicate with the expected gateway at 10.0.0.1.
 
-```bash
+🔍 Troubleshooting
+
+I verified the Kali network interface using:
+
 ip addr
-```
 
-**DNS resolution problems**
+The interface was active and had the expected IP address:
 
-Verify the configured DNS server and test connectivity to the gateway before testing domain names.
+eth0 → 10.0.0.2/24
 
-```bash
-ping 10.0.0.1
-```
+I then checked the routing table:
 
-```bash
-ping google.com
-```
+ip route
 
-**Incorrect IP configuration**
+The routing configuration showed:
 
-**accidentally set the ipv4 prefix to 10.0.0.2/24**
+default via 10.0.0.1 dev eth0
 
+However, attempting to reach the gateway with:
 
+ping -c 4 10.0.0.1
+
+failed.
+
+✅ Solution
+
+After reviewing the VirtualBox NAT Network configuration, I identified that the network prefix had been incorrectly set to 10.0.0.2/24.
+
+I corrected it to:
+
+10.0.0.0/24
+
+The final configuration was:
+
+Network:  10.0.0.0/24
+Gateway:  10.0.0.1
+Kali:     10.0.0.2/24
+
+After applying the correction, connectivity to the gateway was successfully restored.
+
+💡 What I Learned
+
+This challenge reinforced the importance of distinguishing between a network address and a host IP address when configuring virtual networks.
+
+10.0.0.0/24 → Network
+10.0.0.1 → Gateway
+10.0.0.2 → Kali Linux host
+
+The issue was a configuration mistake, but troubleshooting it helped me better understand how VirtualBox networking, IP addressing, and routing work together.
 Review the interface configuration and confirm that the IP address, subnet mask, gateway, and DNS settings match the lab design.
 
 
@@ -283,13 +311,11 @@ Review the interface configuration and confirm that the IP address, subnet mask,
 
 ---
 
-## 📂 Repository Structure
-
 
 
 ## ⚖️ Disclaimer
 
-This repository is intended for **educational and authorized cybersecurity training purposes only**.
+This repository is intended for **Educational and authorized cybersecurity training purposes only**.
 
 All security testing is performed within an isolated laboratory environment against systems that I own or have explicit permission to test.
 
