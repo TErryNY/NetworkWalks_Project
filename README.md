@@ -165,15 +165,9 @@ The snapshot provides a known-good restore point before beginning future cyberse
 
 ## 📸 Visual Walkthrough
 
-Screenshots documenting the setup are stored in the `docs/` directory.
+Screenshots documenting the setup are shown.
 
-### VirtualBox Configuration
 
-*VirtualBox installation and initial configuration.*
-
-### Lab Network
-
-*Creation and configuration of the isolated cybersecurity network.*
 
 ### Kali Linux VM
 
@@ -200,7 +194,6 @@ Screenshots documenting the setup are stored in the `docs/` directory.
 * **Windows 11**
 * **Linux networking tools**
 * **Virtual networking**
-* **SHA256 verification**
 * **Git & GitHub**
 
 ---
